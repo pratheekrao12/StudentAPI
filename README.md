@@ -101,3 +101,11 @@ This repository includes [vercel.json](vercel.json) configured as a multi-servic
    - `NODE_ENV` — `production`
    - `JWT_EXPIRES_IN` — `7d` (optional)
 4. Click **Deploy**. Vercel routes `/api/*` and `/health` to the Express `app` service and all frontend routes to the Vite `client` service.
+
+## Deployment on GitHub Pages
+
+GitHub Pages can host the static frontend, but it cannot run the Express API. The `Deploy to GitHub Pages` workflow builds `client/` and publishes `client/dist` to `https://pratheekrao12.github.io/StudentAPI/` whenever frontend or workflow changes are pushed to `main`.
+
+1. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**.
+2. Push to `main` and wait for the **Deploy to GitHub Pages** workflow to complete.
+3. To enable login and student operations, deploy the API separately and add a repository Actions variable named `VITE_API_BASE_URL` with its base URL (for example, `https://your-api.example.com/api`). The backend must allow requests from the GitHub Pages origin. Without this variable, the frontend defaults to `/api`, which GitHub Pages cannot serve.
