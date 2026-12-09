@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, BadgeCheck, BookOpenCheck, Database, GraduationCap, Search,
-  ShieldCheck, UserRoundCheck,
+  ArrowDownRight, ArrowRight, BadgeCheck, BookOpenCheck, Database,
+  GraduationCap, Search, ShieldCheck, UserRoundCheck,
 } from 'lucide-react';
 import { createStudent, getToken } from '../api/studentService';
 import { Badge, Button, Card, ThemeToggle } from '../components/UI';
@@ -10,23 +10,23 @@ import { Badge, Button, Card, ThemeToggle } from '../components/UI';
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: 'JWT security',
-    description: 'Protected sessions and automatic token refresh keep records secure.',
+    title: 'Private by design',
+    description: 'Role-based access keeps every student record in the right hands.',
   },
   {
     icon: Search,
-    title: 'Search & pagination',
-    description: 'Find student records quickly with flexible sorting and page controls.',
+    title: 'Find the details',
+    description: 'Search, sort and move through records without the busywork.',
   },
   {
     icon: UserRoundCheck,
-    title: 'Role-based access',
-    description: 'Admin and Staff permissions keep every action in the right hands.',
+    title: 'Built for your team',
+    description: 'A shared workspace for the people who support students every day.',
   },
   {
     icon: Database,
-    title: 'Reliable REST API',
-    description: 'A straightforward API powers a consistent records management workflow.',
+    title: 'One reliable record',
+    description: 'Keep enrollment, contact details and academic progress together.',
   },
 ];
 
@@ -69,19 +69,16 @@ export default function HomePage() {
     <>
       <header className="navbar">
         <div className="container navbar-inner">
-          <Link to="/" className="brand" aria-label="Student Management System home">
-            <span className="brand-mark" aria-hidden="true"><GraduationCap size={22} /></span>
-            <span className="brand-copy">
-              Student Management System
-              <span className="brand-sub">A simpler way to manage student records</span>
-            </span>
+          <Link to="/" className="brand" aria-label="Folio home">
+            <span className="brand-mark" aria-hidden="true"><GraduationCap size={21} /></span>
+            <span className="brand-copy">folio<span className="brand-sub">Student records, thoughtfully organized</span></span>
           </Link>
           <nav className="nav-actions" aria-label="Main navigation">
             <Link to="/" className="nav-link" aria-current="page">Home</Link>
-            {isLoggedIn && <Link to="/dashboard" className="nav-link">Dashboard</Link>}
+            {isLoggedIn && <Link to="/dashboard" className="nav-link">Workspace</Link>}
             <ThemeToggle />
             <Link to={isLoggedIn ? '/dashboard' : '/login'} className="btn btn-primary btn-sm">
-              {isLoggedIn ? 'Dashboard' : 'Login'}
+              {isLoggedIn ? 'Open workspace' : 'Sign in'}
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </nav>
@@ -92,25 +89,27 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-grid">
             <section className="hero-copy" aria-labelledby="home-title">
-              <div className="hero-eyebrow"><Badge tone="primary"><BookOpenCheck size={13} /> Academic records, made simple</Badge></div>
+              <div className="hero-eyebrow">
+                <Badge tone="teal"><BookOpenCheck size={13} /> A calmer way to manage student life</Badge>
+              </div>
               <h1 className="hero-title" id="home-title">
-                Every student story, <span>all in one place.</span>
+                Good work starts with <span>knowing them.</span>
               </h1>
               <p className="hero-desc">
-                A thoughtful, secure workspace for managing student records. Spend less time
-                organizing data and more time helping students thrive.
+                One considered place for the people, progress and details behind every student.
+                Less admin to carry. More room to make a difference.
               </p>
               <div className="hero-actions">
                 <Link to={isLoggedIn ? '/dashboard' : '/login'} className="btn btn-primary">
-                  Login to Dashboard <ArrowRight size={17} aria-hidden="true" />
+                  Go to your workspace <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <a href="#student-registration" className="btn btn-outline">
-                  Register a Student <GraduationCap size={17} aria-hidden="true" />
+                  Add a student <ArrowDownRight size={16} aria-hidden="true" />
                 </a>
               </div>
-              <div className="hero-proof"><BadgeCheck size={17} aria-hidden="true" /> Secure access · clear insights · easier administration</div>
+              <div className="hero-proof"><BadgeCheck size={16} aria-hidden="true" /> Thoughtful tools for the people behind student success</div>
 
-              <h2 className="feature-heading">Everything you need to stay organized</h2>
+              <h2 className="feature-heading">Made for the everyday</h2>
               <div className="feature-grid">
                 {FEATURES.map(({ icon: Icon, title, description }) => (
                   <article className="feature-item" key={title}>
@@ -124,9 +123,9 @@ export default function HomePage() {
 
             <Card className="registration-card" id="student-registration">
               <div className="registration-intro">
-                <Badge tone="teal"><GraduationCap size={13} /> Student enrollment</Badge>
-                <h2>Register a student</h2>
-                <p>Add a student record to the system. Email and roll number are optional.</p>
+                <Badge tone="primary"><GraduationCap size={13} /> New student</Badge>
+                <h2>Start with a name.</h2>
+                <p>Create a student record. You can add email and roll number now or later.</p>
               </div>
 
               {status === 'success' && <div className="alert alert-success" role="status">{feedback}</div>}
@@ -172,7 +171,7 @@ export default function HomePage() {
                   />
                 </div>
                 <Button type="submit" variant="accent" disabled={status === 'loading'} className="w-full">
-                  {status === 'loading' ? <><span className="spinner" /> Registering student…</> : <>Register student <ArrowRight size={16} /></>}
+                  {status === 'loading' ? <><span className="spinner" /> Saving record…</> : <>Create student record <ArrowRight size={16} /></>}
                 </Button>
               </form>
             </Card>
@@ -181,8 +180,8 @@ export default function HomePage() {
       </main>
       <footer className="home-footer">
         <div className="container footer-inner">
-          <span>© {new Date().getFullYear()} Student Management System</span>
-          <span>Thoughtful tools for better student support</span>
+          <span>© {new Date().getFullYear()} folio student workspace</span>
+          <span>Keep the focus on the people, not the paperwork.</span>
         </div>
       </footer>
     </>

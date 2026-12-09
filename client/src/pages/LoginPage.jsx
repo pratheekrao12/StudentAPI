@@ -85,9 +85,9 @@ export default function LoginPage() {
     <>
       <header className="navbar">
         <div className="container navbar-inner">
-          <Link to="/" className="brand" aria-label="Back to Student Management System home">
+          <Link to="/" className="brand" aria-label="Back to folio home">
             <span className="brand-mark" aria-hidden="true"><UsersRound size={20} /></span>
-            <span className="brand-copy">Student Management System<span className="brand-sub">Your secure records workspace</span></span>
+            <span className="brand-copy">folio<span className="brand-sub">Student records, thoughtfully organized</span></span>
           </Link>
           <nav className="nav-actions" aria-label="Login navigation">
             <Link to="/" className="btn btn-outline btn-sm"><ArrowLeft size={15} /> <span className="back-label">Back to home</span></Link>
@@ -101,24 +101,24 @@ export default function LoginPage() {
           <div className="login-layout">
             <section className="login-brand-panel">
               <div className="login-brand-content">
-                <Link to="/" className="brand" aria-label="Student Management System">
+                <Link to="/" className="brand" aria-label="Folio home">
                   <span className="brand-mark" aria-hidden="true"><UsersRound size={20} /></span>
-                  <span className="brand-copy">Student Management System<span className="brand-sub">Secure · Simple · Student-first</span></span>
+                  <span className="brand-copy">folio<span className="brand-sub">A little more human, by design</span></span>
                 </Link>
-                <h1 className="login-brand-title">Good records make room for great outcomes.</h1>
-                <p className="login-brand-description">Sign in to a calmer, clearer way to manage your students and stay on top of every detail.</p>
+                <h1 className="login-brand-title">Make space for the work that matters.</h1>
+                <p className="login-brand-description">A clear view of every student, so your team can spend less time searching and more time showing up.</p>
                 <ul className="login-benefits">
-                  <li><ShieldCheck size={18} /> Secure, role-based access</li>
-                  <li><Sparkles size={18} /> Fast search and useful insights</li>
-                  <li><LockKeyhole size={18} /> Protected sessions with token refresh</li>
+                  <li><ShieldCheck size={18} /> Private, role-based access</li>
+                  <li><Sparkles size={18} /> Progress and details in one view</li>
+                  <li><LockKeyhole size={18} /> Secure sessions, always</li>
                 </ul>
               </div>
-              <div className="login-brand-footer">A smarter workspace for your academic community.</div>
+              <div className="login-brand-footer">A thoughtful workspace for your academic community.</div>
             </section>
 
             <section className="login-right" aria-label="Sign in">
               <div className="login-forms">
-                <Badge tone="primary"><KeyRound size={13} /> Secure account access</Badge>
+                <Badge tone="primary"><KeyRound size={13} /> Your folio workspace</Badge>
                 <h2 className="login-heading" style={{ marginTop: 13 }}>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h2>
                 <p className="login-subheading">{mode === 'login' ? 'Sign in to continue to your dashboard.' : 'Register a staff account to access student records.'}</p>
 

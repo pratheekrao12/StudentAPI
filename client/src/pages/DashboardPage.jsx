@@ -196,7 +196,7 @@ export default function DashboardPage() {
         <div className="sidebar-brand">
           <Link to="/" className="brand" onClick={() => setMobileNavOpen(false)}>
             <span className="brand-mark" aria-hidden="true"><GraduationCap size={21} /></span>
-            <span className="brand-copy">Student Manager<span className="brand-sub">Management workspace</span></span>
+            <span className="brand-copy">folio<span className="brand-sub">Student workspace</span></span>
           </Link>
         </div>
         <div className="sidebar-nav-label">Workspace</div>
@@ -228,8 +228,8 @@ export default function DashboardPage() {
             <Menu size={19} />
           </button>
           <div className="topbar-welcome">
-            <h1 className="topbar-title">Student overview</h1>
-            <p className="topbar-subtitle">A clear view of your academic community</p>
+            <h1 className="topbar-title">Your academic community</h1>
+            <p className="topbar-subtitle">A little more time for the work that matters</p>
           </div>
           <div className="topbar-actions">
             <div className="user-chip">
@@ -246,11 +246,11 @@ export default function DashboardPage() {
         <div className="dashboard-content">
           <section className="page-heading-row" aria-label="Dashboard heading">
             <div>
-              <h2 className="page-title">Dashboard</h2>
-              <p className="page-description">Manage student profiles, enrollment, and academic progress.</p>
+              <h2 className="page-title">Students, at a glance.</h2>
+              <p className="page-description">Everything your team needs to keep every student moving forward.</p>
             </div>
             <Button onClick={() => setModalState({ isOpen: true, mode: 'add', student: null })}>
-              <Plus size={17} /> Add student
+              <Plus size={17} /> Add a student
             </Button>
           </section>
 
